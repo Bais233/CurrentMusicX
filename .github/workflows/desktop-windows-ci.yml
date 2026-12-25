@@ -109,6 +109,13 @@ jobs:
             Pop-Location
           }
 
+      - name: Upload Windows portable package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: CurrentMusic-Windows-x64
+          path: outputs/Windows-${{ steps.version.outputs.version }}/CurrentMusic-*-Windows-x64.zip
+          if-no-files-found: error
+
   wake-unified-ci:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/desktop/windows' && github.repository == 'bileizhen/CurrentMusicX'
